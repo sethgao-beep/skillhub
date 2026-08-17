@@ -62,12 +62,12 @@ export function Layout() {
     exact?: boolean
     auth?: boolean
   }> = [
-    { label: t('nav.landing'), to: '/', exact: true },
-    { label: t('nav.publish'), to: '/dashboard/publish', auth: true },
-    { label: t('nav.search'), to: '/search' },
-    { label: t('nav.dashboard'), to: '/dashboard', auth: true },
-    { label: t('nav.mySkills'), to: '/dashboard/skills', auth: true },
-  ]
+      { label: t('nav.landing'), to: '/', exact: true },
+      { label: t('nav.publish'), to: '/dashboard/publish', auth: true },
+      { label: t('nav.search'), to: '/search' },
+      { label: t('nav.dashboard'), to: '/dashboard', auth: true },
+      { label: t('nav.mySkills'), to: '/dashboard/skills', auth: true },
+    ]
 
   const isActive = (to: string, exact?: boolean) => {
     if (exact) return pathname === to
@@ -91,7 +91,7 @@ export function Layout() {
       {/* Header */}
       <header className={getAppHeaderClassName(isHeaderElevated)} style={{ borderColor: 'hsl(var(--border))' }}>
         <Link to="/" className="text-xl font-semibold tracking-tight text-brand-gradient">
-          SkillHub
+          中粮油脂Skill广场
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-[15px] font-normal" style={{ color: 'hsl(var(--text-secondary))' }}>
