@@ -5,7 +5,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useCopyToClipboard } from '@/shared/lib/clipboard'
 import { resolvePublicRegistryUrl } from '@/shared/lib/registry-url'
 
-type LandingQuickStartTabId = 'agent' | 'human' | 'cli'
+type LandingQuickStartTabId = 'agent' | 'mcp' | 'human' | 'cli'
 
 interface LandingQuickStartTab {
   id: LandingQuickStartTabId
@@ -16,6 +16,7 @@ interface LandingQuickStartTab {
 
 const tabIcons: Record<LandingQuickStartTabId, LucideIcon> = {
   agent: Bot,
+  mcp: Bot,
   human: UserRound,
   cli: Terminal,
 }
@@ -83,6 +84,12 @@ export function LandingQuickStartSection() {
       command: agentCommand,
     },
     {
+      id: 'mcp',
+      label: 'QoderWork / WorkBuddy (MCP)',
+      description: 'Configure this URL in your tool\'s MCP Server settings. Remember to add a Header: Authorization = Bearer <Your-API-Token>.',
+      command: `${baseUrl}/api/v1/mcp/sse`,
+    },
+    {
       id: 'human',
       label: t('landing.quickStart.tabs.human'),
       description: t('landing.quickStart.human.description'),
@@ -115,7 +122,7 @@ export function LandingQuickStartSection() {
           style={{ borderColor: 'hsl(var(--border-card))' }}
         >
           <div
-            className="grid grid-cols-1 gap-2 rounded-2xl p-1.5 md:grid-cols-3"
+            className="grid grid-cols-1 gap-2 rounded-2xl p-1.5 md:grid-cols-4"
             style={{ background: 'linear-gradient(180deg, rgba(248,250,252,0.98) 0%, rgba(241,245,249,0.92) 100%)' }}
           >
             {tabs.map((tab) => {
